@@ -1,3 +1,4 @@
 /.quarto/
+/docs/
 **/*.quarto_ipynb
 PLAN.md

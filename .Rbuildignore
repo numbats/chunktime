@@ -1,2 +1,4 @@
 ^PLAN\.md$
 ^example\.qmd$
+^_pkgdown\.yml$
+^docs$

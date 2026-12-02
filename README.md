@@ -4,7 +4,7 @@ An R package that measures the elapsed wall time of R chunks executed by knitr.
 
 ## Install
 
-Run `pak::pak("MikeLydeamore/chunktiming")` in R. The package uses `knitr`, `jsonlite`, and `htmltools`. Render [example.qmd](example.qmd) with `quarto render example.qmd` to try it.
+Run `pak::pak("MikeLydeamore/chunktiming")` in R. The package uses `knitr`, `jsonlite`, and `htmltools`. Render `example.qmd` from the package checkout with `quarto render example.qmd` to try it.
 
 ## Use in a document
 
@@ -36,3 +36,7 @@ Set `timing-location` in your Quarto document or project YAML. You can also pass
 The timer includes time spent waiting, such as `Sys.sleep()`. Log and file modes report fresh evaluations only. Cached chunks can retain their original duration in inline mode. Frozen output retains the notes present when it was generated. Refresh execution to apply a new reporting mode to frozen output.
 
 A render that runs knitr in file mode replaces the report after knitting completes, even if there are zero fresh timings. An aborted knit or a render that skips knitr entirely leaves any existing report in place.
+
+## Build the documentation site
+
+Run `pkgdown::build_site()` from the package checkout to build the site locally. Open `docs/index.html` to browse it.

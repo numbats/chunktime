@@ -1,0 +1,4 @@
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#0f766e"
