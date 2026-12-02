@@ -1,4 +1,8 @@
 template:
   bootstrap: 5
+  light-switch: true
   bslib:
     primary: "#0f766e"
+
+home:
+  sidebar: false
