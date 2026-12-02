@@ -2,6 +2,8 @@
 
 An R package that measures the elapsed wall time of R chunks executed by knitr.
 
+Read the [documentation](https://numbats.github.io/chunktime/) for a live timing example and a walkthrough of the knitr hooks.
+
 ## Install
 
 Run `pak::pkg_install("numbats/chunktime")` in R. The package uses `knitr`, `jsonlite`, and `htmltools`. Render `example.qmd` from the package checkout with `quarto render example.qmd` to try it.
@@ -41,4 +43,4 @@ A render that runs knitr in file mode replaces the report after knitting complet
 
 Run `pkgdown::build_site()` from the package checkout to build the site locally. Open `docs/index.html` to browse it.
 
-On GitHub, download the `pkgdown-site` artifact from a successful **Build pkgdown site** run, extract it, and open `index.html`.
+The **Publish pkgdown site** workflow builds and deploys the documentation to GitHub Pages after pushes to `main`.
