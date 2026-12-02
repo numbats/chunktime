@@ -4,7 +4,7 @@ An R package that measures the elapsed wall time of R chunks executed by knitr.
 
 ## Install
 
-Run `pak::pak("MikeLydeamore/chunktiming")` in R. The package uses `knitr`, `jsonlite`, and `htmltools`. Render `example.qmd` from the package checkout with `quarto render example.qmd` to try it.
+Run `pak::pkg_install("numbats/chunktime")` in R. The package uses `knitr`, `jsonlite`, and `htmltools`. Render `example.qmd` from the package checkout with `quarto render example.qmd` to try it.
 
 ## Use in a document
 
