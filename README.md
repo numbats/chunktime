@@ -40,3 +40,5 @@ A render that runs knitr in file mode replaces the report after knitting complet
 ## Build the documentation site
 
 Run `pkgdown::build_site()` from the package checkout to build the site locally. Open `docs/index.html` to browse it.
+
+On GitHub, download the `pkgdown-site` artifact from a successful **Build pkgdown site** run, extract it, and open `index.html`.
