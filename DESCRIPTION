@@ -4,7 +4,7 @@ Version: 0.1.0
 Authors@R: c(
     person("Michael", "Lydeamore", email = "michael.lydeamore@monash.edu",
         role = c("aut", "cre")),
-    person("Nick", "Tierney", role = "aut", comment = "Original idea"))
+    person("Nick", "Tierney", role = "aut"))
 Description: Measure elapsed time for R code evaluated by knitr. Report timings
     inline, in the render terminal, or in a JSON Lines file.
 License: file LICENSE
