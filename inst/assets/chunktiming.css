@@ -1,0 +1,69 @@
+:root {
+  --chunktiming-accent: #168b80;
+}
+
+.chunktiming-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.25em 0.7em;
+  border: 1px solid var(--chunktiming-accent);
+  border-color: color-mix(in srgb, var(--chunktiming-accent) 44%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--chunktiming-accent) 12%, transparent);
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.chunktiming-note::before {
+  content: "";
+  box-sizing: border-box;
+  flex: 0 0 0.9em;
+  width: 0.9em;
+  height: 0.9em;
+  border: 1px solid var(--chunktiming-accent);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--chunktiming-accent), var(--chunktiming-accent)) 50% 23% / 1px 31% no-repeat,
+    linear-gradient(var(--chunktiming-accent), var(--chunktiming-accent)) 73% 54% / 29% 1px no-repeat;
+}
+
+.column-margin .chunktiming-note {
+  font-size: inherit;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.cell:has(+ .column-margin .chunktiming-note) {
+  border-inline-end: 3px solid var(--chunktiming-accent);
+  padding-inline-end: 0.65rem;
+}
+
+/* Quarto places the cell and its margin note in the same grid row. */
+@media (min-width: 768px) {
+  .page-columns > .cell + .column-margin.no-row-height:has(> .margin-aside:only-child .chunktiming-note) {
+    align-self: center;
+    height: 0;
+  }
+
+  .page-columns > .cell + .column-margin.no-row-height > .margin-aside:only-child:has(.chunktiming-note) {
+    padding: 0;
+    transform: translateY(-50%);
+  }
+}
+
+/* Quarto uses the body column for asides at tablet widths with a left TOC. */
+@media (768px <= width < 992px) {
+  .page-columns.toc-left .cell + .column-margin.no-row-height:has(> .margin-aside:only-child .chunktiming-note) {
+    align-self: auto;
+    height: auto;
+  }
+
+  .page-columns.toc-left .cell + .column-margin.no-row-height > .margin-aside:only-child:has(.chunktiming-note) {
+    padding: revert-layer;
+    transform: none;
+  }
+}

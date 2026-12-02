@@ -1,0 +1,39 @@
+---
+title: "Quarto chunk timing"
+engine: knitr
+format: html
+timing-location: inline
+---
+
+```{r}
+#| label: timing-setup
+#| include: false
+#| cache: false
+chunktiming::enable()
+```
+
+```{r}
+#| label: timed-calculation
+Sys.sleep(0.25)
+sum(1:10)
+```
+
+The plot in @fig-example has its own timing note.
+
+```{r}
+#| label: fig-example
+#| fig-cap: "The first five squares."
+plot(1:5, (1:5)^2)
+```
+
+```{r}
+#| label: untimed-calculation
+#| timing: false
+mean(1:10)
+```
+
+```{r}
+#| label: hidden-calculation
+#| include: false
+Sys.sleep(0.1)
+```
