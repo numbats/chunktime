@@ -14,6 +14,8 @@ chunktiming::enable()
 
 `chunktiming` measures how long knitr spends evaluating each R chunk. Use it to find slow chunks in a Quarto or R Markdown document, including work that runs without visible output.
 
+Nick Tierney proposed the original idea for the package.
+
 ## Enable timing
 
 Put `chunktiming::enable()` in a hidden, uncached setup chunk before the computations you want to time. In Quarto, the setup looks like this.

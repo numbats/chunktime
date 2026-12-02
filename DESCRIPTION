@@ -1,8 +1,10 @@
 Package: chunktiming
 Title: Report Elapsed Time for Knitr Chunks
 Version: 0.1.0
-Authors@R: person("Michael", "Lydeamore", email = "michael.lydeamore@monash.edu",
-    role = c("aut", "cre"))
+Authors@R: c(
+    person("Michael", "Lydeamore", email = "michael.lydeamore@monash.edu",
+        role = c("aut", "cre")),
+    person("Nick", "Tierney", role = "aut", comment = "Original idea"))
 Description: Measure elapsed time for R code evaluated by knitr. Report timings
     inline, in the render terminal, or in a JSON Lines file.
 License: file LICENSE
