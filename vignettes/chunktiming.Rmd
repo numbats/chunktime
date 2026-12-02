@@ -1,0 +1,65 @@
+---
+title: "How chunk timing works"
+description: "Time R chunks with knitr and follow a measurement from evaluation to the rendered document, terminal, or report file."
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{How chunk timing works}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE, cache=FALSE}
+chunktiming::enable()
+```
+
+`chunktiming` measures how long knitr spends evaluating each R chunk. Use it to find slow chunks in a Quarto or R Markdown document, including work that runs without visible output.
+
+## Enable timing
+
+Put `chunktiming::enable()` in a hidden, uncached setup chunk before the computations you want to time. In Quarto, the setup looks like this.
+
+````markdown
+```{r}
+#| label: timing-setup
+#| include: false
+#| cache: false
+chunktiming::enable()
+```
+````
+
+The next chunk runs while this vignette is built. Its elapsed time includes the deliberate pause.
+
+```{r timed-example}
+Sys.sleep(0.1)
+sum(1:10)
+```
+
+Set `#| timing: false` on any Quarto chunk you want to omit from the timing report. In R Markdown, use `timing = FALSE` in the chunk header. The chunk still runs according to its ordinary execution options.
+
+## How knitr triggers the timer
+
+Knitr stores its hooks in `knitr::knit_hooks`. During the setup chunk, `enable()` saves the current `evaluate` hook and registers a wrapper under the same name. Later, when knitr needs to evaluate an R chunk, it looks up `evaluate` and calls the wrapper automatically.
+
+The wrapper reads the current chunk label and options from `knitr::opts_current`. For an eligible chunk it reads `proc.time()[["elapsed"]]`, calls the saved evaluator, and subtracts the starting value from a second reading. It records the duration and returns the original evaluation result to knitr. The measured interval is wall-clock time spent in the evaluator, including waits such as `Sys.sleep()`. Document conversion happens later.
+
+After knitting, the package restores the hooks it replaced. That scopes the timing to renders that enable it, even when several documents are knitted in the same R session.
+
+## Where timings appear
+
+Set `timing-location` in Quarto YAML or pass a location directly, such as `chunktiming::enable("log")`. An explicit argument takes precedence over the document setting. The default is `inline`.
+
+| Location | What happens |
+| --- | --- |
+| `inline` | A chunk hook matches the measurement to the chunk label and appends a Markdown marker after its visible output. A document hook turns those markers into timing notes. |
+| `log` | The evaluation hook prints the label and duration to the render terminal as each chunk finishes. |
+| `file` | The document hook writes a JSON Lines report beside the source after knitting completes. Each record contains the source path, output format, chunk label, and elapsed seconds. |
+
+For Quarto HTML, the document hook emits a native margin aside and attaches the package stylesheet. CSS centres the badge against the full chunk and draws the accent bar along its right edge. At narrow widths, Quarto places the badge below the chunk. HTML rendered from R Markdown shows the badge in the text flow, and PDF uses a plain timing note.
+
+Log and file modes include hidden chunks because they record measurements during evaluation. Inline mode only displays notes for chunks with visible output enabled.
+
+## Cached and frozen output
+
+A cache hit skips evaluation, so log and file modes produce no fresh record for that chunk. Cached inline output can retain the timing from its original execution. When knitr runs again in log or file mode, the document hook removes those cached inline markers from the rendered document.
+
+Quarto freeze can reuse an entire document's computed output. That preserves existing inline notes and leaves any previous report file in place. A successful knit in file mode replaces the report, even when there are no fresh timings. If knitting aborts, the previous complete report stays in place.

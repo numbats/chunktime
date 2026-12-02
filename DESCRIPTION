@@ -8,3 +8,5 @@ Description: Measure elapsed time for R code evaluated by knitr. Report timings
 License: file LICENSE
 Encoding: UTF-8
 Imports: htmltools, jsonlite, knitr
+Suggests: rmarkdown
+VignetteBuilder: knitr
